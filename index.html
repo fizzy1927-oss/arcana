@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcana – Tarot and Birth Chart</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Arcana</h1>
+<nav><button data-t="read" class="on">Read tarot</button><button data-t="chart">Birth chart</button><button data-t="deck">Deck</button><button data-t="log">Journal</button></nav></header>
+<main>
+<section id="read">
+<div class="row">
+<label>Spread<select id="sp"><option value="single">Single card</option><option value="three" selected>Past, present, future</option><option value="relationship">Relationship</option><option value="celtic">Celtic Cross</option></select></label>
+<label>Question<input id="q" size="30" placeholder="What do I need to know?"></label>
+<label class="chk"><input type="checkbox" id="rev" checked>Reversals</label>
+<button class="btn" id="go">Draw cards</button></div>
+<div id="spread" class="cards"></div><div id="meaning"></div><button class="btn" id="save" hidden>Save to journal</button>
+</section>
+<section id="chart" hidden>
+<form id="cf" class="row">
+<label>Date<input type="date" id="d" required></label>
+<label>Time<input type="time" id="t" required></label>
+<label>Time zone<select id="tz"></select></label>
+<label>Birthplace<input id="place" placeholder="City, Country"></label><button type="button" class="btn" id="find">Find</button>
+<label>Latitude<input id="lat" type="number" step="any" required></label>
+<label>Longitude (east +)<input id="lon" type="number" step="any" required></label>
+<label>Houses<select id="hs"><option value="whole">Whole sign</option><option value="equal">Equal</option></select></label>
+<button class="btn">Cast chart</button></form>
+<small id="pl"></small><div id="out"></div>
+</section>
+<section id="deck" hidden><div id="grid" class="cards"></div><div id="detail"></div></section>
+<section id="log" hidden><div id="entries"></div></section>
+</main>
+<footer>Positions are computed in your browser. For reflection and entertainment.</footer>
+<script src="tarot.js"></script><script src="astro.js"></script><script src="app.js"></script>
+</body></html>
