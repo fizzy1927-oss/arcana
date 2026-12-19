@@ -40,3 +40,9 @@ const DECK=[...MAJOR.map((l,i)=>{const[name,up,rev,glyph]=l.split('|');return{na
 ...SUITS.flatMap(([s,g,th],si)=>RANKS.map(r=>{const[n,a,u,v]=r.split('|');return{name:`${n} of ${s}`,glyph:g,num:a,cls:'s'+si,suit:s,up:`${u}, in matters of ${th}`,rev:`${v}, in matters of ${th}`}}))];
 // astrological correspondences (index into DECK's Major Arcana)
 const SIGN_CARD=[4,5,6,7,8,9,11,13,14,15,17,18],PLANET_CARD={Sun:19,Moon:2,Mercury:1,Venus:3,Mars:16,Jupiter:10,Saturn:21,Uranus:0,Neptune:12,Pluto:20};
+// extra card lore: astrology, element, number and decan
+const MAJ_ASTRO=['Uranus','Mercury','the Moon','Venus','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Jupiter','Libra','Neptune','Scorpio','Sagittarius','Capricorn','Mars','Aquarius','Pisces','the Sun','Pluto','Saturn'];
+const ELEM=['Fire','Water','Air','Earth'],NUMS=['seeds and potential','duality and choice','expression and growth','structure and stability','challenge and change','harmony and exchange','assessment and faith','action and skill','near completion','completion and release'];
+function info(i){if(i<22)return `Major Arcana ${ROMAN[i]}. Astrology: ${MAJ_ASTRO[i]}.`;
+const j=i-22,s=j/14|0,r=j%14;let t=`${DECK[i].suit}: element of ${ELEM[s]}.`;if(r<10)t+=` Number ${r+1} means ${NUMS[r]}.`;
+if(r>0&&r<10){const k=r-1;t+=` Decan: ${k%3*10} to ${k%3*10+10}° ${SIGNS[[0,3,2,1][s]+4*(k/3|0)]}.`}return t}

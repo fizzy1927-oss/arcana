@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arcana – Tarot and Birth Chart</title><link rel="stylesheet" href="style.css"></head>
+<title>Arcana: Tarot and Birth Chart</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><h1>Arcana</h1>
-<nav><button data-t="read" class="on">Read tarot</button><button data-t="chart">Birth chart</button><button data-t="deck">Deck</button><button data-t="log">Journal</button></nav></header>
+<header><div><h1>Arcana</h1><p class="tag">Tarot, birth charts, and the sky on any day</p></div>
+<nav><button data-t="read" class="on">Read tarot</button><button data-t="chart">Charts</button><button data-t="deck">Deck</button><button data-t="log">Journal</button></nav></header>
 <main>
 <section id="read">
 <div class="row">
-<label>Spread<select id="sp"><option value="single">Single card</option><option value="three" selected>Past, present, future</option><option value="relationship">Relationship</option><option value="celtic">Celtic Cross</option></select></label>
+<label>Spread<select id="sp"><option value="daily">Card of the day</option><option value="single">Single card</option><option value="three" selected>Past, present, future</option><option value="mbs">Mind, body, spirit</option><option value="decision">Decision</option><option value="relationship">Relationship</option><option value="horseshoe">Horseshoe</option><option value="celtic">Celtic Cross</option><option value="year">Year ahead</option></select></label>
 <label>Question<input id="q" size="30" placeholder="What do I need to know?"></label>
 <label class="chk"><input type="checkbox" id="rev" checked>Reversals</label>
 <button class="btn" id="go">Draw cards</button></div>
@@ -15,19 +15,32 @@
 </section>
 <section id="chart" hidden>
 <form id="cf" class="row">
+<label>View<select id="mode"><option value="natal">Birth chart</option><option value="transit">Transits</option><option value="prog">Progressions</option><option value="sr">Solar return</option><option value="syn">Synastry</option><option value="comp">Composite</option></select></label>
+<label id="tdw" hidden>Date and time<input type="datetime-local" id="td"></label>
+<label id="yrw" hidden>Year<input type="number" id="yr" min="1800" max="2050"></label>
+<label>Houses<select id="hs"><option value="placidus">Placidus</option><option value="whole">Whole sign</option><option value="equal">Equal</option></select></label>
+<div class="row full"><strong>Person A</strong>
 <label>Date<input type="date" id="d" required></label>
 <label>Time<input type="time" id="t" required></label>
 <label>Time zone<select id="tz"></select></label>
-<label>Birthplace<input id="place" placeholder="City, Country"></label><button type="button" class="btn" id="find">Find</button>
+<label>Birthplace<input id="place" placeholder="City, Country"></label><button type="button" class="btn find" data-s="">Find</button>
 <label>Latitude<input id="lat" type="number" step="any" required></label>
-<label>Longitude (east +)<input id="lon" type="number" step="any" required></label>
-<label>Houses<select id="hs"><option value="whole">Whole sign</option><option value="equal">Equal</option></select></label>
+<label>Longitude (east +)<input id="lon" type="number" step="any" required></label></div>
+<div id="b" class="row full" hidden><strong>Person B</strong>
+<label>Date<input type="date" id="d2"></label>
+<label>Time<input type="time" id="t2"></label>
+<label>Time zone<select id="tz2"></select></label>
+<label>Birthplace<input id="place2" placeholder="City, Country"></label><button type="button" class="btn find" data-s="2">Find</button>
+<label>Latitude<input id="lat2" type="number" step="any"></label>
+<label>Longitude (east +)<input id="lon2" type="number" step="any"></label></div>
 <button class="btn">Cast chart</button></form>
 <small id="pl"></small><div id="out"></div>
 </section>
-<section id="deck" hidden><div id="grid" class="cards"></div><div id="detail"></div></section>
-<section id="log" hidden><div id="entries"></div></section>
+<section id="deck" hidden>
+<div class="row"><label>Suit<select id="flt"><option value="">All 78 cards</option><option>Major Arcana</option><option>Wands</option><option>Cups</option><option>Swords</option><option>Pentacles</option></select></label><label>Search<input id="srch" placeholder="Name or keyword"></label></div>
+<div id="grid" class="cards"></div><div id="detail"></div></section>
+<section id="log" hidden><button class="btn" id="exp">Export journal</button><div id="entries"></div></section>
 </main>
 <footer>Positions are computed in your browser. For reflection and entertainment.</footer>
-<script src="tarot.js"></script><script src="astro.js"></script><script src="app.js"></script>
+<script src="tarot.js"></script><script src="astro.js"></script><script src="lore.js"></script><script src="app.js"></script>
 </body></html>
